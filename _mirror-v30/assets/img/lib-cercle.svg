@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Schéma : le cercle de contrôle">
+  <rect width="640" height="400" fill="#EDF9FF"/>
+  <circle cx="320" cy="200" r="150" fill="#FFFFFF" stroke="#3FA9D6" stroke-width="3"/>
+  <circle cx="320" cy="200" r="86" fill="#D8F2FF" stroke="#174CE0" stroke-width="3"/>
+  <text x="320" y="188" text-anchor="middle" fill="#0B2141" font-family="Inter, sans-serif" font-size="20" font-weight="600">Ce que je</text>
+  <text x="320" y="214" text-anchor="middle" fill="#0B2141" font-family="Inter, sans-serif" font-size="20" font-weight="600">contrôle</text>
+  <text x="320" y="340" text-anchor="middle" fill="#33445F" font-family="Inter, sans-serif" font-size="17">Ce que je subis</text>
+</svg>

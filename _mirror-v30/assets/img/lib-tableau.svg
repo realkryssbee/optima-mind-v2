@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Aperçu : tableau de bord de l’athlète">
+  <rect width="640" height="400" fill="#FFFFFF"/>
+  <rect x="40" y="40" width="560" height="320" rx="20" fill="#F8FAFD" stroke="#DCE4F0"/>
+  <text x="70" y="86" fill="#0B2141" font-family="Inter, sans-serif" font-size="20" font-weight="700">Cette semaine</text>
+  <g>
+    <rect x="70" y="120" width="150" height="16" rx="8" fill="#DCE4F0"/>
+    <rect x="70" y="120" width="96" height="16" rx="8" fill="#174CE0"/>
+    <rect x="70" y="160" width="150" height="16" rx="8" fill="#DCE4F0"/>
+    <rect x="70" y="160" width="60" height="16" rx="8" fill="#3FA9D6"/>
+    <rect x="70" y="200" width="150" height="16" rx="8" fill="#DCE4F0"/>
+    <rect x="70" y="200" width="120" height="16" rx="8" fill="#0B2141"/>
+    <rect x="70" y="240" width="150" height="16" rx="8" fill="#DCE4F0"/>
+    <rect x="70" y="240" width="78" height="16" rx="8" fill="#174CE0"/>
+  </g>
+  <g fill="#5A6880" font-family="Inter, sans-serif" font-size="15">
+    <text x="250" y="134">Humeur</text>
+    <text x="250" y="174">Énergie</text>
+    <text x="250" y="214">Sommeil</text>
+    <text x="250" y="254">Concentration</text>
+  </g>
+  <rect x="390" y="110" width="170" height="170" rx="18" fill="#0B2141"/>
+  <text x="475" y="200" text-anchor="middle" fill="#D8F2FF" font-family="Inter, sans-serif" font-size="16">Bilan du jour</text>
+</svg>
