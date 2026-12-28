@@ -1,0 +1,5 @@
+# Archive de récupération : conserver les octets exacts reçus du serveur.
+# Le dépôt a core.autocrlf=true ; sans cette règle, Git convertirait les
+# fins de ligne (LF -> CRLF) et la copie ne serait plus comparable, par
+# empreinte, à ce qui était servi par omind.kryssbee.com.
+* -text
