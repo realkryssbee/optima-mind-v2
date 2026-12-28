@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>O’MIND par Optima Mind</title>
+    <meta
+      name="description"
+      content="O’MIND par Optima Mind : le joueur fait son bilan, le coach suit son équipe, Aga accompagne les deux. Démo avec des données fictives."
+    />
+    <meta name="theme-color" content="#0B2141" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/archivo-var-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/tokens.css?v=30" />
+    <link rel="stylesheet" href="styles/base.css?v=30" />
+    <link rel="stylesheet" href="styles/coach.css?v=30" />
+    <link rel="stylesheet" href="styles/layout.css?v=30" />
+    <link rel="stylesheet" href="styles/player.css?v=30" />
+    <link rel="stylesheet" href="styles/components.css?v=30" />
+    <link rel="stylesheet" href="styles/nav.css?v=30" />
+    <link rel="stylesheet" href="styles/aga.css?v=30" />
+    <link rel="stylesheet" href="styles/landing.css?v=30" />
+    <link rel="stylesheet" href="styles/tour.css?v=30" />
+  </head>
+  <body data-view="sportif">
+    <a class="skip-link" href="#app">Aller au contenu</a>
+
+    <div class="stage" id="stage" data-mode="sportif">
+      <div class="viewport" id="viewport">
+        <main class="app" id="app" tabindex="-1"></main>
+
+        <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+        <div id="sheet-root"></div>
+
+        <div class="boot-fallback" id="boot-fallback" role="alert" hidden>
+          <p class="boot-fallback__title">La démo n’a pas pu se charger.</p>
+          <p>Recharge la page pour réessayer.</p>
+          <button class="btn btn--primary btn--block" data-boot-reload type="button">Recharger la démo</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="padding: 20px; font-family: sans-serif">
+        Cette démo a besoin de JavaScript pour fonctionner. Active-le puis recharge la page.
+      </p>
+    </noscript>
+
+    <script src="js/boot.js?v=30"></script>
+    <script src="config.js?v=30"></script>
+    <script type="module" src="js/app.js?v=30"></script>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+/* ============================================================
+   O’MIND, visite guidée : voile, zone éclairée, bulle ancrée,
+   barre des chapitres. Cyan Optima Mind (#3FA9D6).
+   ============================================================ */
+
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+.tour-root[hidden],
+.tour-root--paused {
+  display: none;
+}
+.tour-guard {
+  position: fixed;
+  z-index: 1;
+  pointer-events: auto;
+  background: transparent;
+}
+.tour-hole {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 3px #3fa9d6,
+    0 0 0 9999px rgb(11 33 65 / 0.74);
+  transition:
+    left 300ms var(--ease),
+    top 300ms var(--ease),
+    width 300ms var(--ease),
+    height 300ms var(--ease),
+    border-radius 300ms var(--ease);
+}
+.tour-root[data-interactive='false'] .tour-hole {
+  pointer-events: auto;
+}
+.tour-bubble {
+  position: fixed;
+  z-index: 4;
+  width: 412px;
+  box-sizing: border-box;
+  padding: var(--s-6);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55);
+  color: var(--navy);
+  pointer-events: auto;
+}
+.tour-bubble:focus {
+  outline: none;
+}
+.tour-bubble__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: 13px;
+  color: #5a6880;
+}
+.tour-count {
+  margin: 0;
+}
+.tour-quit {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #33445f;
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+.tour-quit:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+.tour-title {
+  margin: var(--s-3) 0 var(--s-2);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-stretch: 74%;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy);
+}
+.tour-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #33445f;
+}
+.tour-remember {
+  margin: var(--s-3) 0 0;
+  padding: var(--s-3) var(--s-3);
+  border-radius: 10px;
+  background: #edf9ff;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.tour-remember[hidden] {
+  display: none;
+}
+.tour-bubble__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+.tour-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: 12px;
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+.tour-btn--ghost {
+  border: 1px solid #dce4f0;
+  background: transparent;
+  color: #33445f;
+}
+.tour-btn--ghost:hover {
+  background: var(--paper);
+}
+.tour-btn--primary {
+  border: 0;
+  background: var(--cobalt);
+  color: #ffffff;
+}
+.tour-btn--primary:hover {
+  background: var(--cobalt-dark);
+}
+.tour-btn[hidden] {
+  display: none;
+}
+.tour-arrow {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: #ffffff;
+  transform: rotate(45deg);
+}
+.tour-bubble[data-side='right'] .tour-arrow {
+  left: -9px;
+  top: var(--tour-arrow, 46px);
+}
+.tour-bubble[data-side='left'] .tour-arrow {
+  right: -9px;
+  top: var(--tour-arrow, 46px);
+}
+.tour-bubble[data-side='below'] .tour-arrow {
+  top: -9px;
+  left: var(--tour-arrow, 46px);
+}
+.tour-bubble[data-side='above'] .tour-arrow {
+  bottom: -9px;
+  left: var(--tour-arrow, 46px);
+}
+.tour-bubble[data-side='none'] .tour-arrow {
+  display: none;
+}
+.tour-chapters {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 5;
+  display: flex;
+  gap: var(--s-4);
+  width: 860px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: var(--s-4) var(--s-6) var(--s-4);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.tour-chapter {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.tour-chapter__bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #dce4f0;
+}
+.tour-chapter__fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 2px;
+  background: #3fa9d6;
+  transition: width 300ms var(--ease);
+}
+.tour-chapter__label {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a6880;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tour-chapter.is-current .tour-chapter__label {
+  font-weight: 600;
+  color: var(--navy);
+}
+.tour-chapter:hover .tour-chapter__label {
+  color: var(--navy);
+}
+.tour-bubble :focus-visible,
+.tour-chapters :focus-visible {
+  outline: 2px solid #3fa9d6;
+  outline-offset: 2px;
+}
+/* Mobile : la bulle devient une feuille fixée en bas. */
+.tour-root--mobile .tour-bubble {
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 72dvh;
+  overflow-y: auto;
+  padding: var(--s-4) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 40px -12px rgb(11 33 65 / 0.45);
+}
+.tour-root--mobile .tour-arrow {
+  display: none;
+}
+.tour-root--mobile .tour-chapters {
+  position: static;
+  width: auto;
+  max-width: none;
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  gap: var(--s-1);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.tour-root--mobile .tour-chapter {
+  gap: 0;
+}
+.tour-root--mobile .tour-chapter__label {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {.tour-hole,
+  .tour-chapter__fill {
+    transition: none;
+  }
+
+}
+
+/* Le temps de la visite : espace de défilement en bas de page pour que la
+   zone éclairée puisse toujours se placer au-dessus du bandeau ou de la feuille. */
+body.tour-pad .stage[data-mode='sportif'] #app,
+body.tour-pad .coach__main {
+  padding-bottom: calc(var(--s-16) * 10);
+}
+

@@ -1,0 +1,94 @@
+/* O’MIND : coques et mises en page (pleine largeur, conteneur 1280, coque commune). */
+
+/* ============================================================
+   O’MIND v11 — landing pleine largeur, espaces pleine largeur,
+   sélecteur de persona. Construit uniquement sur tokens.css.
+   ============================================================ */
+
+
+
+body {
+  background: var(--paper);
+}
+.stage {
+  display: block;
+  padding: 0;
+  min-height: 100dvh;
+}
+.stage::before {
+  display: none;
+}
+.stage[data-mode='sportif'] .viewport,
+.stage[data-mode='landing'] .viewport {
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  max-height: none;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--paper);
+}
+.stage[data-mode='sportif'] .app,
+.stage[data-mode='landing'] .app {
+  flex: 1;
+  overflow: visible;
+  background: var(--paper);
+}
+/* Coque coach / Aga : plein écran bord à bord, comme une app SaaS */
+@media (min-width: 1024px) {
+  .stage[data-mode='coach'] {
+    display: block;
+    padding: 0;
+  }
+
+  .stage[data-mode='coach'] .viewport {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  /* Confort de lecture : le contenu reste borné et centré dans la zone principale */
+  .coach__main {
+  }
+}
+/* Pages de flux (test 4C, bilan 5C, résultat) : lisibles sur grand écran */
+@media (min-width: 1024px) {
+  .quiz,
+  .result-page,
+  .intro-page,
+  .test-page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
+/* Les vues remplissent la zone principale : c’est .coach__main qui défile. */
+.coach__main > .today--player,
+.coach__main > .profile--player,
+.coach__main > .messages-page,
+.coach__main > .reprise-page,
+.coach__main > .resources-page,
+.coach__main > .carnet-page,
+.coach__main > .composer-page {
+  min-height: 0;
+}
+/* Pages pensées pour un écran de téléphone : colonne lisible au centre */
+.coach__main > .resources-page,
+.coach__main > .carnet-page,
+.coach__main > .composer-page {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Aligne le haut des vues sur celui des pages coach (pas de double marge) */
+.coach__main > .profile--player .player-hero {
+  margin-top: 0;
+}
+.coach__main > .messages-page .messages-head,
+.coach__main > .reprise-page .messages-head {
+  padding-top: 0;
+}
+
+

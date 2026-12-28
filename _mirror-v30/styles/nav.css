@@ -1,0 +1,704 @@
+/* ============================================================
+   O’MIND : coques, barre de navigation adaptative, en-têtes.
+   Mobile < 600 : barre fixe en bas (5 entrées max + « Plus »).
+   Tablette 600–1023 : même barre, flottante, libellés complets.
+   Desktop ≥ 1024 : barre latérale 240 px, barre haute 64 px.
+   ============================================================ */
+
+/* ---------- Barre haute ---------- */
+.coach__top {
+  height: var(--appbar-h);
+  min-height: var(--appbar-h);
+  padding: 0 var(--s-4);
+  gap: var(--s-3);
+}
+.coach__title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 22px;
+  line-height: 1;
+}
+.coach__title .brand-mark--top {
+  width: 22px;
+  height: 21px;
+  align-self: center;
+}
+.coach__title .wordmark--coach {
+  display: inline;
+  font-size: 22px;
+}
+.coach__title .coach__dash,
+.coach__title .coach__space {
+  display: none;
+}
+.coach__top-right {
+  margin-left: auto;
+  gap: var(--s-2);
+}
+.coach__demo-pill,
+.coach__reset-mobile {
+  display: none;
+}
+
+/* ---------- Mobile et tablette : barre du bas ---------- */
+@media (max-width: 1023px) {
+  .coach {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .coach__top {
+    flex: 0 0 var(--appbar-h);
+  }
+  .coach__nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--navy);
+    border-top: 1px solid rgb(216 242 255 / 0.12);
+  }
+  .coach__nav-brand,
+  .coach__nav-foot {
+    display: none;
+  }
+  .coach__nav-list {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    grid-template-columns: none;
+  }
+  .coach__nav-item {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    min-width: 0;
+    min-height: var(--tabbar-h);
+    padding: 0 var(--s-1);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #9fb3d1;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    order: var(--nav-order, 99);
+  }
+  .coach__nav-item:hover {
+    background: transparent;
+    color: #fff;
+  }
+  .coach__nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+  }
+  .coach__nav-icon .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .coach__nav-label {
+    display: block;
+    white-space: nowrap;
+  }
+  .coach__nav-item.is-active {
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
+    font-weight: 600;
+  }
+  .coach__nav-item.is-active .icon {
+    color: #fff;
+  }
+  .coach__nav-item.is-active::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: var(--s-1);
+    width: 32px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgb(63 169 214 / 0.18);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .coach__nav-icon,
+  .coach__nav-label {
+    position: relative;
+    z-index: 1;
+  }
+  /* Libellés : courts sur mobile, complets sur tablette. */
+  .coach__nav-label--short {
+    display: none;
+  }
+  .coach__nav-label--full {
+    display: inline;
+  }
+  .coach__nav-plus {
+    display: none;
+  }
+  .coach__main {
+    padding: var(--s-4) var(--s-4) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-4));
+  }
+  /* La barre se retire quand une feuille, une modale ou la visite est ouverte. */
+  body.has-sheet .coach__nav,
+  body:has(.modal) .coach__nav,
+  body.tour-active .coach__nav {
+    display: none;
+  }
+  /* En-tête compact : logo 22 px, persona 32 px, pas de « Démo ». */
+  .coach__top-right .persona__button {
+    min-height: 44px;
+    padding: var(--s-1) var(--s-2) var(--s-1) var(--s-1);
+    gap: var(--s-2);
+  }
+  .coach__top-right .persona__avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .coach__top-right .persona__eyebrow {
+    display: none;
+  }
+  .coach__top-right .persona__name {
+    font-size: 13px;
+  }
+  .coach__top {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+}
+
+@media (max-width: 599px) {
+  .coach__nav-label--full {
+    display: none;
+  }
+  .coach__nav-label--short {
+    display: inline;
+  }
+  .coach__nav-item--more {
+    display: none;
+  }
+  .coach__nav-plus {
+    display: flex;
+  }
+  .coach__nav-item {
+    order: var(--nav-order, 99);
+  }
+  .coach__top {
+    padding-inline: var(--s-4);
+  }
+}
+
+/* Tablette : ordre naturel des entrées, la 5e n’est jamais remplacée par « Plus ». */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .coach__nav-item {
+    order: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .coach__top-right .persona__copy {
+    display: none;
+  }
+}
+
+/* ---------- Tablette : barre plus large, flottante au-delà de 720 px ---------- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .coach__nav {
+    left: 50%;
+    right: auto;
+    width: 100%;
+    max-width: 720px;
+    transform: translateX(-50%);
+  }
+  .coach__nav-item {
+    gap: var(--s-1);
+  }
+  .coach__main {
+    padding-inline: var(--s-6);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1023px) {
+  .coach__nav {
+    bottom: var(--s-3);
+    border-top: 0;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px -18px rgb(11 33 65 / 0.35);
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 841px) and (max-width: 1023px) {
+  .coach__nav-item {
+    flex-direction: row;
+    gap: var(--s-2);
+    min-height: 56px;
+  }
+  .coach__nav-icon {
+    height: 24px;
+    width: 24px;
+  }
+}
+
+/* ---------- Desktop : barre latérale 240 px ---------- */
+@media (min-width: 1024px) {
+  .coach {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: var(--appbar-h-desktop) 1fr;
+    grid-template-areas:
+      'top top'
+      'nav main';
+  }
+  .coach__top {
+    height: var(--appbar-h-desktop);
+    min-height: var(--appbar-h-desktop);
+    padding: 0 var(--s-8) 0 var(--s-4);
+  }
+  .coach__title {
+    display: none;
+  }
+  .coach__nav {
+    width: 240px;
+    padding: var(--s-4);
+    gap: var(--s-1);
+  }
+  .coach__nav-brand {
+    padding: 0 var(--s-1) var(--s-4);
+  }
+  .coach__nav-brand p {
+    margin-top: var(--s-1);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #9fb3d1;
+  }
+  .coach__nav-list {
+    gap: var(--s-1);
+  }
+  .coach__nav-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--s-3);
+    min-height: 44px;
+    padding: 0 var(--s-3);
+    border-radius: 10px;
+    background: transparent;
+    color: #c2d5ec;
+    font-size: 13px;
+    font-weight: 550;
+    text-align: left;
+    order: 0;
+  }
+  .coach__nav-item:hover {
+    background: rgb(255 255 255 / 0.07);
+    color: #fff;
+  }
+  .coach__nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .coach__nav-icon .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .coach__nav-item.is-active {
+    background: var(--cobalt);
+    color: #fff;
+    font-weight: 650;
+    box-shadow: none;
+  }
+  .coach__nav-item.is-active .icon {
+    color: #fff;
+  }
+  .coach__nav-item.is-active::before {
+    display: none;
+  }
+  .coach__nav-label--short {
+    display: none;
+  }
+  .coach__nav-label--full {
+    display: inline;
+  }
+  .coach__nav-plus {
+    display: none;
+  }
+  .coach__nav-foot {
+    gap: var(--s-1);
+    padding-top: var(--s-4);
+    margin-top: auto;
+  }
+  .coach__demo-line {
+    margin: 0 0 var(--s-2);
+    padding: 0 var(--s-3);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #9fb3d1;
+  }
+  .coach__nav-link {
+    min-height: 40px;
+    padding: 0 var(--s-3);
+    gap: var(--s-3);
+    border-radius: 10px;
+    font-size: 14px;
+    color: #b9cfe8;
+  }
+  .coach__nav-link .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .coach__main {
+    padding: var(--s-8) var(--app-pad) var(--s-12);
+  }
+}
+
+/* ---------- Menu du sélecteur de persona : actions de pied ---------- */
+.persona__sep {
+  height: 1px;
+  margin: var(--s-2) 0;
+  background: var(--line);
+}
+.persona__all {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.persona__all:hover {
+  background: var(--paper);
+  color: var(--navy);
+}
+.persona__all .icon {
+  flex: 0 0 auto;
+}
+
+/* ---------- Feuille « Plus » : lignes de 52 px ---------- */
+.sheet {
+  background: #fff;
+}
+.sheet-menu {
+  display: flex;
+  flex-direction: column;
+}
+.sheet-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sheet-row:hover {
+  background: var(--paper);
+}
+.sheet-row__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: var(--cobalt);
+}
+.sheet-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.sheet-menu__sep {
+  height: 1px;
+  margin: var(--s-2) 0;
+  background: var(--line);
+}
+.sheet-menu__note {
+  margin: var(--s-3) var(--s-2) 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Les liens du pied de barre latérale sont aussi des cibles de 44 px. */
+@media (min-width: 1024px) {
+  .coach__nav-link {
+    min-height: var(--touch);
+  }
+}
+
+/* ============================================================
+   En-tête retravaillé : le sélecteur de persona vit en pied de la
+   barre latérale (en bas à gauche) ; sur mobile et tablette, un
+   menu hamburger en haut à droite ouvre un tiroir de navigation.
+   ============================================================ */
+
+.coach__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.coach__menu-btn:hover {
+  border-color: var(--line-strong);
+}
+
+/* Le sélecteur de persona, dans la barre latérale et dans le tiroir */
+.coach__nav-foot .persona__button,
+.mobilemenu__foot .persona__button {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.coach__nav-foot .persona__button:hover,
+.mobilemenu__foot .persona__button:hover {
+  border-color: rgb(255 255 255 / 0.32);
+}
+.coach__nav-foot .persona__button[aria-expanded='true'],
+.mobilemenu__foot .persona__button[aria-expanded='true'] {
+  border-color: #3fa9d6;
+  box-shadow: 0 0 0 3px rgb(63 169 214 / 0.2);
+}
+.coach__nav-foot .persona__avatar,
+.mobilemenu__foot .persona__avatar {
+  background: #3fa9d6;
+  color: #0b2141;
+}
+.coach__nav-foot .persona__eyebrow,
+.mobilemenu__foot .persona__eyebrow {
+  color: #9fb3d1;
+}
+.coach__nav-foot .persona__name,
+.mobilemenu__foot .persona__name {
+  color: #fff;
+}
+.coach__nav-foot .persona__chevron,
+.mobilemenu__foot .persona__chevron {
+  color: #c9d4e6;
+}
+.coach__nav-foot .persona__menu,
+.mobilemenu__foot .persona__menu {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+}
+
+/* Desktop : barre latérale pleine hauteur, pas de barre haute */
+@media (min-width: 1024px) {
+  .coach {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: 'nav main';
+  }
+  .coach__top {
+    display: none;
+  }
+  .coach__menu-btn {
+    display: none;
+  }
+  .coach__nav {
+    grid-area: nav;
+  }
+}
+
+/* Mobile et tablette : tiroir de navigation */
+.mobilemenu {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  justify-content: flex-end;
+}
+.mobilemenu[hidden] {
+  display: none;
+}
+.mobilemenu__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(11 33 65 / 0.5);
+  cursor: pointer;
+}
+.mobilemenu__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: min(340px, 88vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  background: var(--navy);
+  color: #fff;
+  box-shadow: -24px 0 60px -30px rgb(7 23 48 / 0.45);
+}
+.mobilemenu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.mobilemenu__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.mobilemenu__brand img {
+  width: 22px;
+  height: 21px;
+}
+.mobilemenu__brand .wordmark {
+  font-size: 24px;
+  color: #fff;
+}
+.mobilemenu__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.mobilemenu__space {
+  margin: 0;
+  color: #9fb3d1;
+  font-size: 12px;
+}
+.mobilemenu__nav {
+  display: grid;
+  gap: var(--s-1);
+}
+.mobilemenu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 46px;
+  padding: 0 var(--s-3);
+  border-radius: 10px;
+  color: #c9d4e6;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.mobilemenu__item:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: #fff;
+}
+.mobilemenu__item.is-active {
+  background: var(--cobalt);
+  color: #fff;
+  font-weight: 600;
+}
+.mobilemenu__item .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.mmenu-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #3fa9d6;
+  color: #0b2141;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mobilemenu__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-top: auto;
+  padding-top: var(--s-4);
+}
+.mobilemenu__link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #b9cfe8;
+  font: 400 14px var(--font-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mobilemenu__link:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: #fff;
+}
+.mobilemenu__link .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.mobilemenu__demo {
+  margin: var(--s-2) 0 0;
+  padding: 0 var(--s-3);
+  color: #9fb3d1;
+  font-size: 12px;
+  line-height: 1.4;
+}

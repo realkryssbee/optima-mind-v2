@@ -1,0 +1,816 @@
+/* ============================================================
+   O’MIND, composants transverses : conteneur 1280 px centré, boutons,
+   cartes, personas, radar. Chargé après base.css et coach.css.
+   ============================================================ */
+
+:root {
+  --app-max: 1280px;
+  --app-gutter: var(--app-gutter);
+  /* Padding latéral qui centre le contenu dans un parent pleine largeur. */
+  --app-pad: max(var(--app-gutter), calc((100% - var(--app-max)) / 2));
+  --app-btn-h: 44px;
+  --app-btn-h-lg: 48px;
+  --app-btn-px: 20px;
+  --app-btn-px-lg: 24px;
+  --app-form-max: 720px;
+}
+/* ------------------------------------------------------------------ */
+/* 1. Coque commune (joueur, coach, Aga) : conteneur 1280 centré       */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 1024px) {
+  .coach__main {
+    padding: var(--s-6) var(--app-pad) var(--s-12);
+  }
+}
+@media (max-width: 1023px) {.coach__main {
+    padding: var(--s-4) var(--app-gutter) var(--s-6);
+  }
+.coach__top {
+    padding-inline: var(--app-gutter);
+  }
+
+}
+/* La coque joueur garde sa colonne lisible pour les pages « téléphone ». */
+.coach__main > .resources-page {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.coach__main > .carnet-page,
+.coach__main > .composer-page {
+  max-width: 760px;
+  margin-inline: auto;
+}
+/* Mon carnet dans la coque : pas d’en-tête mobile, pas de marge double. */
+.coach__main .carnet-head__bar {
+  display: none;
+}
+.coach__main .carnet-head {
+  padding: 0 0 var(--s-2);
+}
+.coach__main .carnet-body {
+  padding: var(--s-1) 0 var(--s-6);
+}
+.coach__main .composer-body {
+  padding: var(--s-1) 0 var(--s-8);
+}
+/* Barre de flux (retour + titre) : ligne de fil d’Ariane, pas une barre fixe. */
+.coach__main .flowbar {
+  position: static;
+  min-height: 44px;
+  margin-bottom: var(--s-2);
+  padding: 0;
+  border-bottom: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.coach__main .carnet-page,
+.coach__main .composer-page {
+  min-height: 0;
+  background: transparent;
+}
+/* Formulaires du carnet : largeur de lecture raisonnable. */
+.coach__main .goal-form,
+.coach__main .goal-onboarding,
+.coach__main [data-entry-form],
+.coach__main .activity-form,
+.coach__main .device-card,
+.coach__main textarea.field__input {
+  max-width: var(--app-form-max);
+}
+.coach__main textarea.field__input {
+  width: 100%;
+}
+/* ------------------------------------------------------------------ */
+/* 2. Boutons : hauteur, paddings, rayons et largeur homogènes         */
+/* ------------------------------------------------------------------ */
+
+.coach .btn {
+  min-height: var(--app-btn-h);
+  padding-inline: var(--app-btn-px);
+  border-radius: 12px;
+}
+.coach .btn--lg {
+  min-height: var(--app-btn-h-lg);
+  padding-inline: var(--app-btn-px-lg);
+}
+.coach .btn--small {
+  min-height: 36px;
+  padding-inline: var(--s-3);
+}
+@media (min-width: 601px) {/* Hors mobile, un bouton prend la largeur de son contenu. */
+  .coach__main .btn--block {
+    width: auto;
+    align-self: flex-start;
+  }
+.coach__main .composer-actions {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+.coach__main .activity-actions--stack {
+    flex-flow: row wrap;
+    gap: var(--s-2);
+  }
+.coach__main .result-actions {
+    flex-flow: row wrap;
+  }
+.coach__main .objective-summary > .btn {
+    justify-self: start;
+  }
+.coach__main .thread-form > .btn {
+    justify-self: end;
+    width: auto;
+  }
+
+}
+/* ------------------------------------------------------------------ */
+/* 3. Cartes : rayons 18–22, paddings 20–26                            */
+/* ------------------------------------------------------------------ */
+
+.coach__main .checkin {
+  padding: var(--s-5);
+  border-radius: 18px;
+}
+.coach__main .today-card {
+  padding: var(--s-5);
+  border-radius: 20px;
+}
+.coach__main .profile-dim,
+.coach__main .profile-reprise,
+.coach__main .message-card,
+.coach__main .messages-cta,
+.coach__main .profile-exchange {
+  padding: var(--s-5);
+  border-radius: 20px;
+}
+.coach__main .today--player .today-hero {
+  border-radius: 18px;
+}
+.coach__main .profile--player .player-hero {
+  border-radius: 22px;
+}
+@media (min-width: 1024px) {.coach__main .checkin {
+    padding: var(--s-6) var(--s-6) var(--s-5);
+    border-radius: 22px;
+  }
+.coach__main .today-card {
+    padding: var(--s-5) var(--s-6);
+    border-radius: 22px;
+  }
+.coach__main .profile-dim,
+  .coach__main .profile-reprise,
+  .coach__main .message-card,
+  .coach__main .messages-cta,
+  .coach__main .profile-exchange {
+    padding: var(--s-5) var(--s-6);
+    border-radius: 22px;
+  }
+.coach__main .today--player .today-hero {
+    border-radius: 28px;
+  }
+.coach__main .profile--player .player-hero {
+    border-radius: 28px;
+  }
+
+}
+/* ------------------------------------------------------------------ */
+/* 4. Courbes des bandeaux joueur : fines et à l’écart des textes      */
+/* ------------------------------------------------------------------ */
+
+.coach__main .today--player .today-hero__curves {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
+}
+.coach__main .player-hero__curves {
+  opacity: 0.4;
+}
+/* ------------------------------------------------------------------ */
+/* 6. Barre haute mobile : la marque O’MIND remplace le nom de l’espace */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1023px) {
+  .coach__title .wordmark--coach {
+    display: inline;
+    font-size: 24px;
+  }
+
+  .coach__title .coach__dash,
+  .coach__title .coach__space {
+    display: none;
+  }
+}
+/* ------------------------------------------------------------------ */
+/* 7. Radar 5C : les libellés latéraux ne sont plus rognés             */
+/* ------------------------------------------------------------------ */
+
+.radar5c svg {
+  overflow: visible;
+  width: calc(100% - 64px);
+  max-width: 280px;
+}
+.radar5c {
+  overflow: visible;
+  max-width: 100%;
+}
+/* ------------------------------------------------------------------ */
+/* 8. Logo O’MIND sur toutes les pages                                  */
+/* ------------------------------------------------------------------ */
+
+/* Coque commune : symbole dans la barre haute et dans la sidebar. */
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.coach__title .brand-mark--top {
+  width: 26px;
+  height: 25px;
+  align-self: center;
+}
+/* Ordinateur : la marque est dans la sidebar, la barre haute ne montre que
+   le nom de l’espace (évite la répétition de O’MIND). */
+@media (min-width: 1024px) {
+  .coach__title .brand-mark--top,
+  .coach__title .wordmark--coach,
+  .coach__title .coach__dash {
+    display: none;
+  }
+}
+.coach__nav-brandrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.coach__nav-brandrow .brand-mark--nav {
+  width: 22px;
+  height: 21px;
+}
+@media (max-width: 1023px) {.coach__title .brand-mark--top {
+    width: 22px;
+    height: 21px;
+  }
+
+}
+/* Parcours (test 4C, bilan 5C, résultats) : marque avant le titre du fil. */
+.flowbar__title::before {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 14px;
+  margin-right: var(--s-1);
+  vertical-align: -1px;
+  background: url('../assets/img/om-logo-mark.webp') center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+/* Dans la coque, la marque est déjà dans la sidebar / la barre : pas de doublon
+   dans le fil d’Ariane. */
+.coach__main .flowbar__title::before {
+  content: none;
+}
+/* ---------- Sélecteur de persona (coque commune) ---------- */
+/* ---------- Sélecteur de persona ---------- */
+
+.slider-row__head label .slider-row__hint {
+  display: inline;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.persona {
+  position: relative;
+}
+.persona__button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--navy);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.persona__button:hover {
+  border-color: var(--line-strong);
+}
+.persona__button[aria-expanded='true'] {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-soft);
+}
+.persona__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ice);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.persona__copy {
+  display: grid;
+  text-align: left;
+  line-height: 1.15;
+}
+.persona__eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.persona__name {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.persona__chevron {
+  display: inline-flex;
+  color: var(--muted);
+}
+.persona__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  width: min(340px, calc(100vw - 24px));
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-sheet);
+}
+.persona__title {
+  padding: var(--s-1) var(--s-2) var(--s-2);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+color: var(--muted);
+}
+.persona__list {
+  display: grid;
+  gap: var(--s-1);
+}
+.persona__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-2) var(--s-2);
+  border-radius: 12px;
+  text-align: left;
+}
+.persona__item:hover {
+  background: var(--paper);
+}
+.persona__item.is-active {
+  background: var(--ice-soft);
+}
+.persona__item-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ice);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+.persona__item-copy {
+  display: grid;
+  flex: 1;
+  line-height: 1.2;
+}
+.persona__item-copy strong {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--navy);
+}
+.persona__item-copy small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.persona__actif {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--cobalt);
+}
+.persona__all {
+  display: block;
+  margin-top: var(--s-2);
+  padding: var(--s-3) var(--s-2) var(--s-1);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+/* Pastille compacte dans l’en-tête des espaces coach et Aga */
+.coach__top-right .persona__button {
+  min-height: 44px;
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-1);
+  gap: var(--s-2);
+}
+.coach__top-right .persona__avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+.coach__top-right .persona__name {
+  font-size: 12.5px;
+}
+.coach__top-right .persona__eyebrow {
+  font-size: 12px;
+}
+
+
+
+/* ---------- Échelle de rayons et ombres ---------- */
+/* 20 px pour les visuels et les cartes, 12 px pour les éléments interactifs,
+   6 px pour les étiquettes. Une seule ombre, pour ce qui flotte. */
+
+.card,
+.checkin,
+.today-card,
+.goal-onboarding,
+.question-prompt,
+.profile-dim,
+.profile-reprise,
+.profile-exchange,
+.message-card,
+.messages-cta,
+.coach-card,
+.program-card,
+.session-resource,
+.shared-feature,
+.today-hero,
+.player-hero,
+.modal__panel {
+  border-radius: 20px;
+}
+
+.field__input,
+.answer,
+.filter-chip,
+.goal-example,
+.persona__menu,
+.persona__button {
+  border-radius: 12px;
+}
+
+.pill,
+.tag,
+.level,
+.status,
+.saved-banner {
+  border-radius: 6px;
+}
+
+/* Les ombres des cartes et des boutons disparaissent : seule flotte
+   ce qui se pose au-dessus (feuilles, menus, bulle de la visite). */
+.btn,
+.btn--primary,
+.checkin,
+.coach-card,
+.coach__nav-item.is-active,
+.home-carnet,
+.card,
+.today-card,
+.stat,
+.goal-onboarding,
+.program-card {
+  box-shadow: none;
+}
+
+/* ============================================================
+   Passe v25 : rythme vertical, contrôles, cibles tactiles,
+   tableau d'équipe, indicateurs, radar et hero du jour.
+   ============================================================ */
+
+/* ---------- Marge latérale de page : 16 / 24 / 32 ---------- */
+:root { --app-gutter: var(--s-4); }
+@media (min-width: 600px) { :root { --app-gutter: var(--s-6); } }
+@media (min-width: 1024px) { :root { --app-gutter: var(--s-8); } }
+
+/* ---------- Écarts entre sections, cartes, padding des cartes ---------- */
+.card { border-radius: 20px; }
+.card--flush { border-radius: 20px; }
+.coach-page-head { margin-bottom: var(--s-4); }
+
+@media (max-width: 599px) {
+  .coach-rows { gap: var(--s-3); }
+  .coach-row { gap: var(--s-3); }
+  .card { padding: var(--s-4); margin-bottom: var(--s-3); }
+  .card--flush { padding: 0; }
+  .coach__main .checkin, .coach__main .today-card, .coach__main .profile-dim,
+  .coach__main .profile-reprise, .coach__main .message-card, .coach__main .messages-cta,
+  .coach__main .profile-exchange { padding: var(--s-4); }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .coach-rows { gap: var(--s-4); }
+  .coach-row { gap: var(--s-4); }
+  .card { padding: var(--s-5); }
+  .card--flush { padding: 0; }
+  .coach-page-head { margin-bottom: var(--s-5); }
+  .coach__main .checkin, .coach__main .today-card, .coach__main .profile-dim,
+  .coach__main .profile-reprise, .coach__main .message-card, .coach__main .messages-cta,
+  .coach__main .profile-exchange { padding: var(--s-5); }
+}
+@media (min-width: 1024px) {
+  .coach-rows { gap: var(--s-5); }
+  .coach-row { gap: var(--s-5); }
+  .card { padding: var(--s-6); }
+  .card--flush { padding: 0; }
+  .coach-page-head { margin-bottom: var(--s-6); }
+  .coach__main .checkin, .coach__main .today-card, .coach__main .profile-dim,
+  .coach__main .profile-reprise, .coach__main .message-card, .coach__main .messages-cta,
+  .coach__main .profile-exchange { padding: var(--s-6); }
+}
+
+/* ---------- Contrôles : 48 / 44, padding horizontal 20, champs 48 ---------- */
+.btn {
+  min-height: var(--btn-h-secondary);
+  padding-inline: var(--s-5);
+}
+.btn--primary,
+.btn--lg,
+.btn--block.btn--lg {
+  min-height: var(--btn-h);
+}
+.btn--small,
+.coach .btn--small,
+.btn--sm {
+  min-height: var(--btn-h-secondary);
+  padding-inline: var(--s-5);
+}
+.field__input,
+input.field__input,
+select.field__input {
+  min-height: var(--field-h);
+}
+.icon-btn {
+  min-width: var(--touch);
+  min-height: var(--touch);
+}
+.filter-chip {
+  min-height: var(--touch);
+  padding-inline: var(--s-4);
+}
+
+/* ---------- Cibles tactiles : liens de carte et de section ---------- */
+.text-link,
+.navy-card__link,
+.card-link,
+.fineprint a,
+.coach-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--touch);
+}
+.coach-tabs__tab,
+.coach-tab {
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- Carte « Les pistes d’Aga » ---------- */
+.pistes-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pistes-list li {
+  display: block;
+  padding: 0;
+}
+.pistes-list strong {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.pistes-list span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #33445f;
+}
+.pistes-message {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-4);
+  border-radius: 12px;
+  background: var(--ice-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.pistes-question {
+  display: grid;
+  gap: var(--s-1);
+  margin: var(--s-4) 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.pistes-question .eyebrow {
+  display: block;
+  margin: 0;
+}
+
+/* ---------- Indicateurs : libellés 12 px gris, liste sur mobile ---------- */
+.stat__label {
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.team-table__head {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.team-table__head span {
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--s-1);
+    margin: var(--s-4) 0;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    min-height: 48px;
+    padding: var(--s-2) var(--s-4);
+    border-radius: 12px;
+  }
+  .stat__label {
+    margin: 0;
+    line-height: 1.25;
+  }
+  .stat strong {
+    margin: 0;
+    font-size: 24px;
+  }
+  .stat small {
+    margin-left: var(--s-1);
+  }
+}
+
+/* ---------- Tableau « Mon équipe » : cartes sous 1024 px ---------- */
+@media (max-width: 1023px) {
+  .team-table {
+    display: block;
+    overflow: visible;
+  }
+  .team-table__head {
+    display: none;
+  }
+  .team-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+  }
+  .team-row > span:not(.team-row__who),
+  .team-row > .team-row__chev {
+    display: none;
+  }
+  .team-row > span:nth-child(2),
+  .team-row > span:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s-1);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .team-row > span:nth-child(2)::before,
+  .team-row > span:nth-child(3)::before {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .team-row > span:nth-child(2)::before {
+    content: 'Humeur';
+  }
+  .team-row > span:nth-child(3)::before {
+    content: 'Énergie';
+  }
+  .team-row__who {
+    min-width: 0;
+  }
+}
+
+/* ---------- Radar 5C : au moins 240 px, libellés 12 px lisibles ---------- */
+.radar5c svg {
+  width: 100%;
+  max-width: 420px;
+  overflow: visible;
+}
+.radar5c__label,
+.radar5c__value {
+  font-size: 20px;
+}
+.radar5c__missing {
+  font-size: 12px;
+}
+.profile-mini {
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+.profile-hero__grid {
+  grid-template-columns: minmax(280px, 380px) 1fr;
+}
+@media (max-width: 820px) {
+  .profile-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Bandeau « Bonjour » : plus de vide navy ---------- */
+.today--player .today-hero {
+  height: auto;
+  min-height: 0;
+  padding: var(--s-5);
+}
+.today--player .today-hero__copy {
+  position: static;
+  inset: auto;
+}
+@media (min-width: 1024px) {
+  .today--player .today-hero {
+    padding: var(--s-8);
+  }
+}
+
+/* ---------- Complément v25 : zones cliquables à 44 px minimum ---------- */
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+.home-brand,
+.home-foot__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+.text-link {
+  min-width: var(--touch);
+}
+.program-card__action,
+.goal-example,
+.chip {
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+select {
+  min-height: var(--field-h);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 20px;
+  height: 20px;
+}
+
+/* Selects hors .field__input (comparateur 5C) : 48 px comme les autres champs. */
+.profile-hero__compare select,
+select[data-action='coach5c-bilan-select'],
+select[data-action='coach5c-compare'] {
+  min-height: var(--field-h);
+}
+
+/* Retour (flowbar) et onglets : 44 x 44 px minimum. */
+.flowbar__back {
+  min-width: var(--touch);
+  min-height: var(--touch);
+}
+.coach-tabs__tab,
+.coach-tab {
+  min-width: var(--touch);
+}

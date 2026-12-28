@@ -1,0 +1,513 @@
+/**
+ * O’MIND, espace Aga : données de démonstration (bibliothèque, messages,
+ * documents, profil). Tout est simulé et vit dans le store local.
+ * Aucun contenu de note privée n’est présent dans ces données.
+ */
+
+/** Forme d’onde reproductible à partir d’une graine (hauteurs entre 6 et 32). */
+export function agaWave(seed, count = 44) {
+  let value = Math.abs(seed) % 233280 || 7;
+  return Array.from({ length: count }, () => {
+    value = (value * 9301 + 49297) % 233280;
+    return 6 + Math.round((value / 233280) * 26);
+  });
+}
+
+const D = (iso) => `${iso}:00.000Z`;
+
+export const AGA_COACH_IDS = ['thomas', 'claire', 'julien'];
+
+export const AGA_LIBRARY_TYPES = [
+  { key: 'all', label: 'Tout' },
+  { key: 'audio', label: 'Vocaux' },
+  { key: 'pdf', label: 'Fiches PDF' },
+  { key: 'video', label: 'Vidéos' },
+  { key: 'image', label: 'Images' },
+  { key: 'link', label: 'Liens' },
+  { key: 'template', label: 'Modèles' },
+];
+
+export const AGA_LIBRARY_TYPE_LABELS = {
+  audio: 'Vocal',
+  pdf: 'Fiche PDF',
+  video: 'Vidéo',
+  image: 'Image',
+  link: 'Lien externe',
+  template: 'Modèle PDF',
+};
+
+export const AGA_DIMENSIONS = [
+  'Calme',
+  'Combativité',
+  'Concentration',
+  'Confiance',
+  'Communication',
+  'Cohérence',
+  'Climat motivationnel',
+  'Conduite des apprentissages',
+  'Conscience de soi',
+];
+
+export const AGA_TEMPLATES = [
+  { key: 'synthese', label: 'Synthèse d’échange' },
+  { key: 'bilan', label: 'Bilan 5C' },
+  { key: 'plan', label: 'Plan d’action' },
+  { key: 'fiche', label: 'Fiche ressource' },
+];
+
+export const AGA_DOCUMENT_BLOCKS = [
+  { key: 'profil', label: 'Profil 5C et évolution', help: 'Radar de septembre et de décembre' },
+  { key: 'forces', label: 'Forces et axes à travailler', help: 'Trois forces, deux axes, tirés du bilan' },
+  { key: 'pistes', label: 'Pistes proposées', help: 'Celles que vous avez envoyées le 5 octobre' },
+  { key: 'objectif', label: 'Objectif choisi par {prénom}', help: 'Avec ses actions et son avancement' },
+  { key: 'journal', label: 'Extraits du journal partagé', help: 'Seulement les entrées que le coach a partagées' },
+  { key: 'ressources', label: 'Ressources conseillées', help: 'Avec un QR code vers chaque ressource' },
+];
+
+export const AGA_MESSAGE_TEMPLATES = [
+  { key: 'avant', label: 'Avant notre échange', text: 'Bonjour {prénom}, je vous propose de prendre quelques minutes avant notre échange pour relire ce qui a bougé pour vous cette semaine. Ce que vous voulez travailler, c’est vous qui le choisissez.' },
+  { key: 'match', label: 'Après un match difficile', text: 'Bonjour {prénom}, un match difficile ne dit rien de votre valeur. Si vous voulez, prenez cinq minutes pour noter ce que vous avez réussi à tenir et ce que vous aimeriez essayer la prochaine fois.' },
+  { key: 'relance', label: 'Relance du journal', text: 'Bonjour {prénom}, une ligne ou deux dans votre journal suffisent : ce que vous avez observé, ce qui a marché. Je les lis quand vous les partagez.' },
+];
+
+function share(coachId, sharedAt, { opened = false, opens = 0 } = {}) {
+  return {
+    coachId,
+    sharedAt,
+    openedAt: opened ? sharedAt : null,
+    opens,
+  };
+}
+
+export const AGA_LIBRARY_SEED = [
+  {
+    id: 'LIB-01',
+    type: 'audio',
+    title: 'Respiration 4-2-6',
+    description:
+      'Inspirer sur quatre temps, retenir deux, expirer sur six. À faire juste avant d’entrer sur le terrain, ou après une erreur pour revenir dans le match.',
+    dimensions: ['Calme', 'Conscience de soi'],
+    tags: ['Avant-match'],
+    duration: 192,
+    wave: agaWave(11),
+    createdAt: D('2026-12-02T09:00'),
+    shares: [share('thomas', D('2026-12-03T10:00'), { opened: true, opens: 3 }), share('claire', D('2026-12-05T11:00'))],
+  },
+  {
+    id: 'LIB-02',
+    type: 'pdf',
+    title: 'Routine d’avant-match en cinq temps',
+    description: 'Cinq étapes courtes, à dérouler dans les trente minutes qui précèdent la compétition. Une page à afficher, une page à remplir.',
+    dimensions: ['Concentration'],
+    pages: 2,
+    createdAt: D('2026-11-26T09:00'),
+    shares: [share('thomas', D('2026-11-27T09:00'), { opened: true, opens: 1 }), share('claire', D('2026-11-27T10:00')), share('julien', D('2026-11-28T10:00'))],
+  },
+  {
+    id: 'LIB-03',
+    type: 'video',
+    title: 'Le dialogue interne',
+    description: 'Comment ce que l’on se dit avant l’action change ce que l’on ose. Six minutes pour repérer ses phrases automatiques et en essayer d’autres.',
+    dimensions: ['Confiance'],
+    duration: 360,
+    durationLabel: '6 min',
+    src: 'assets/img/video-session.webp',
+    createdAt: D('2026-11-20T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-04',
+    type: 'image',
+    title: 'La zone de performance',
+    description: 'Un schéma simple pour situer son niveau d’activation : trop bas, trop haut, et la zone où l’on reste attentif sans se crisper.',
+    dimensions: ['Conduite des apprentissages'],
+    src: 'assets/img/lib-zone.svg',
+    createdAt: D('2026-11-18T09:00'),
+    shares: [share('thomas', D('2026-11-19T09:00'), { opened: true, opens: 1 })],
+  },
+  {
+    id: 'LIB-05',
+    type: 'pdf',
+    title: 'Le feedback factuel',
+    description: 'Trois questions pour donner un retour qui s’appuie sur des faits observables, sans juger la personne.',
+    dimensions: ['Communication'],
+    pages: 1,
+    createdAt: D('2026-11-12T09:00'),
+    shares: [share('thomas', D('2026-11-13T09:00'), { opened: true, opens: 2 })],
+  },
+  {
+    id: 'LIB-06',
+    type: 'audio',
+    title: 'Visualiser le premier contact',
+    description: 'Une courte séance guidée pour imaginer le premier duel, le premier ballon touché, et retrouver des gestes connus quand le match commence.',
+    dimensions: ['Combativité'],
+    duration: 420,
+    wave: agaWave(29),
+    createdAt: D('2026-11-08T09:00'),
+    shares: [share('julien', D('2026-11-09T09:00'))],
+  },
+  {
+    id: 'LIB-07',
+    type: 'link',
+    title: 'Article : apprendre de l’erreur',
+    description: 'Un article court sur l’erreur comme information : ce qu’elle nous apprend, et comment en tirer une prochaine tentative plutôt qu’une conclusion sur soi.',
+    dimensions: ['Conscience de soi'],
+    url: 'https://www.optima-mind.com',
+    createdAt: D('2026-11-04T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-08',
+    type: 'template',
+    title: 'Carnet de séance, modèle à remplir',
+    description: 'Un modèle d’une page pour noter ce qui a été essayé, ce qui a été observé et ce que l’on retente la prochaine fois.',
+    dimensions: ['Cohérence'],
+    pages: 1,
+    createdAt: D('2026-10-28T09:00'),
+    shares: [share('thomas', D('2026-10-29T09:00'), { opened: true, opens: 1 }), share('claire', D('2026-10-29T09:00')), share('julien', D('2026-10-30T09:00'))],
+  },
+  {
+    id: 'LIB-09',
+    type: 'audio',
+    title: 'Ancrage avant la compétition',
+    description: 'Cinq minutes pour retrouver une sensation connue de réussite juste avant d’entrer en jeu.',
+    dimensions: ['Confiance'],
+    duration: 300,
+    wave: agaWave(41),
+    createdAt: D('2026-10-22T09:00'),
+    shares: [share('thomas', D('2026-10-23T09:00'))],
+  },
+  {
+    id: 'LIB-10',
+    type: 'audio',
+    title: 'Respirer pour redescendre',
+    description: 'Une expiration plus longue que l’inspiration, pour faire baisser la tension après un échange tendu.',
+    dimensions: ['Calme'],
+    duration: 240,
+    wave: agaWave(53),
+    createdAt: D('2026-10-18T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-11',
+    type: 'pdf',
+    title: 'Le plan B du meneur',
+    description: 'Deux pages pour préparer une solution de repli quand le plan de départ ne tient pas.',
+    dimensions: ['Concentration'],
+    pages: 2,
+    createdAt: D('2026-10-12T09:00'),
+    shares: [share('claire', D('2026-10-13T09:00'))],
+  },
+  {
+    id: 'LIB-12',
+    type: 'template',
+    title: 'Journal de bord, semaine type',
+    description: 'Un canevas d’une semaine pour observer sans se juger : ce qui a marché, ce qui a résisté, ce que l’on retente.',
+    dimensions: ['Conscience de soi'],
+    pages: 1,
+    createdAt: D('2026-10-08T09:00'),
+    shares: [share('thomas', D('2026-10-09T09:00')), share('julien', D('2026-10-09T10:00'))],
+  },
+  {
+    id: 'LIB-13',
+    type: 'video',
+    title: 'Parler vrai après la défaite',
+    description: 'Huit minutes sur le moment qui suit le match : accueillir l’émotion, puis ouvrir la parole sans la forcer.',
+    dimensions: ['Communication'],
+    duration: 480,
+    durationLabel: '8 min',
+    src: 'assets/img/video-session.webp',
+    createdAt: D('2026-10-02T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-14',
+    type: 'pdf',
+    title: 'La routine de match à domicile',
+    description: 'Repères simples pour les jours de match à la maison : horaires, repas, échauffement mental.',
+    dimensions: ['Cohérence'],
+    pages: 1,
+    createdAt: D('2026-09-25T09:00'),
+    shares: [share('thomas', D('2026-09-26T09:00')), share('claire', D('2026-09-26T10:00'))],
+  },
+  {
+    id: 'LIB-15',
+    type: 'image',
+    title: 'Schéma : le cercle de contrôle',
+    description: 'Ce que je contrôle, ce que je subis : un schéma à afficher pour trier ce qui mérite son énergie.',
+    dimensions: ['Combativité'],
+    src: 'assets/img/lib-cercle.svg',
+    createdAt: D('2026-09-18T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-16',
+    type: 'audio',
+    title: 'Tout ce que je contrôle, tout ce que je subis',
+    description: 'Six minutes pour distinguer ce qui dépend de soi de ce qui n’en dépend pas, avant une rencontre.',
+    dimensions: ['Combativité'],
+    duration: 360,
+    wave: agaWave(67),
+    createdAt: D('2026-09-12T09:00'),
+    shares: [share('julien', D('2026-09-13T09:00'))],
+  },
+  {
+    id: 'LIB-17',
+    type: 'pdf',
+    title: 'Écoute active, trois phrases utiles',
+    description: 'Trois formulations pour laisser l’autre finir sa pensée, avant de proposer quoi que ce soit.',
+    dimensions: ['Communication'],
+    pages: 1,
+    createdAt: D('2026-09-05T09:00'),
+    shares: [share('thomas', D('2026-09-06T09:00'), { opened: true, opens: 1 })],
+  },
+  {
+    id: 'LIB-18',
+    type: 'link',
+    title: 'Article : le feedback en trois questions',
+    description: 'Un article à lire en cinq minutes : qu’est-ce que j’ai observé, qu’est-ce qui aide, qu’est-ce qu’on essaie ensuite ?',
+    dimensions: ['Conduite des apprentissages'],
+    url: 'https://www.optima-mind.com',
+    createdAt: D('2026-08-29T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-19',
+    type: 'audio',
+    title: 'Comment nommer un progrès',
+    description: 'Cinq minutes sur la reconnaissance du progrès : le nommer précisément, sans le comparer à celui des autres.',
+    dimensions: ['Climat motivationnel'],
+    duration: 300,
+    wave: agaWave(79),
+    createdAt: D('2026-08-21T09:00'),
+    shares: [share('claire', D('2026-08-22T09:00'), { opened: true, opens: 2 })],
+  },
+  {
+    id: 'LIB-20',
+    type: 'template',
+    title: 'Rituel de fin de séance',
+    description: 'Trois minutes pour clore une séance ensemble : ce que l’on retient, ce que l’on retente.',
+    dimensions: ['Cohérence'],
+    pages: 1,
+    createdAt: D('2026-08-14T09:00'),
+    shares: [],
+  },
+  {
+    id: 'LIB-21',
+    type: 'video',
+    title: 'Visualisation : la première touche',
+    description: 'Quatre minutes de visualisation guidée pour le premier contact avec le ballon.',
+    dimensions: ['Concentration'],
+    duration: 240,
+    durationLabel: '4 min',
+    src: 'assets/img/video-session.webp',
+    createdAt: D('2026-08-07T09:00'),
+    shares: [share('thomas', D('2026-08-08T09:00'))],
+  },
+  {
+    id: 'LIB-22',
+    type: 'audio',
+    title: 'La respiration des trois temps',
+    description: 'Une respiration simple et régulière, à faire seul ou en groupe avant la séance.',
+    dimensions: ['Calme'],
+    duration: 180,
+    wave: agaWave(91),
+    createdAt: D('2026-07-30T09:00'),
+    shares: [share('thomas', D('2026-07-31T09:00'), { opened: true, opens: 1 }), share('claire', D('2026-07-31T09:00')), share('julien', D('2026-08-01T09:00'))],
+  },
+  {
+    id: 'LIB-23',
+    type: 'image',
+    title: 'Tableau de bord de l’athlète',
+    description: 'Un aperçu des indicateurs que le sportif suit dans son carnet : humeur, énergie, sommeil.',
+    dimensions: ['Conduite des apprentissages'],
+    src: 'assets/img/lib-tableau.svg',
+    createdAt: D('2026-07-22T09:00'),
+    shares: [share('claire', D('2026-07-23T09:00'))],
+  },
+  {
+    id: 'LIB-24',
+    type: 'link',
+    title: 'Article : l’échec, un retour d’information',
+    description: 'Un article sur l’échec comme retour d’information plutôt que comme verdict.',
+    dimensions: ['Confiance'],
+    url: 'https://www.optima-mind.com',
+    createdAt: D('2026-07-15T09:00'),
+    shares: [],
+  },
+];
+
+/* Fils de conversation : 3 coachs, avec les échanges de la maquette. */
+export const AGA_THREADS_SEED = {
+  thomas: [
+    {
+      id: 'MSG-TH-01',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'Bonjour Aga, j’ai essayé de faire reformuler les consignes ce matin. Ça prend du temps, mais le groupe était plus concentré ensuite.' },
+      sentAt: D('2026-12-08T09:12'),
+      seenAt: D('2026-12-08T09:30'),
+    },
+    {
+      id: 'MSG-TH-02',
+      from: 'aga',
+      kind: 'audio',
+      payload: { duration: 84, wave: agaWave(13, 38), label: 'Retour sur la reformulation' },
+      sentAt: D('2026-12-08T18:40'),
+      seenAt: D('2026-12-08T19:05'),
+    },
+    {
+      id: 'MSG-TH-03',
+      from: 'aga',
+      kind: 'pdf',
+      payload: { documentId: 'DOC-TH-01', title: 'Synthèse de notre échange, 10 décembre', pages: 1 },
+      sentAt: D('2026-12-10T10:05'),
+      seenAt: D('2026-12-11T09:00'),
+    },
+    {
+      id: 'MSG-TH-04',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'Merci, j’ai relu la synthèse. Je garde l’objectif tel quel pour les deux prochaines semaines.' },
+      sentAt: D('2026-12-10T14:20'),
+      seenAt: D('2026-12-10T14:40'),
+    },
+    {
+      id: 'MSG-TH-05',
+      from: 'aga',
+      kind: 'audio',
+      payload: { duration: 22, wave: agaWave(23, 38), label: 'Petit rappel avant vendredi' },
+      sentAt: D('2026-12-14T09:00'),
+      seenAt: null,
+    },
+    {
+      id: 'MSG-TH-06',
+      from: 'aga',
+      kind: 'text',
+      payload: { text: 'Rappel : ton journal de la semaine est à relire avant notre échange de vendredi.' },
+      sentAt: null,
+      scheduledAt: D('2026-12-18T17:00'),
+      seenAt: null,
+    },
+  ],
+  claire: [
+    {
+      id: 'MSG-CL-01',
+      from: 'aga',
+      kind: 'text',
+      payload: { text: 'Bonjour Claire, j’ai lu votre bilan. Vos forces sont claires : vous nommez déjà les progrès de vos joueuses.' },
+      sentAt: D('2026-11-27T10:00'),
+      seenAt: D('2026-11-27T12:00'),
+    },
+    {
+      id: 'MSG-CL-02',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'Merci Aga. J’aurais aimé faire plus sur le climat, mais je manque de temps en séance.' },
+      sentAt: D('2026-11-27T18:10'),
+      seenAt: D('2026-11-28T08:00'),
+    },
+    {
+      id: 'MSG-CL-03',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'J’ai testé la reformulation en fin de séance. Deux joueuses m’ont dit qu’elles avaient mieux compris.' },
+      sentAt: D('2026-12-12T17:45'),
+      seenAt: null,
+    },
+    {
+      id: 'MSG-CL-04',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'Est-ce qu’on peut regarder ensemble ce que je pourrais changer sur l’échauffement ?' },
+      sentAt: D('2026-12-13T08:20'),
+      seenAt: null,
+    },
+  ],
+  julien: [
+    {
+      id: 'MSG-JU-01',
+      from: 'coach',
+      kind: 'text',
+      payload: { text: 'Bilan reçu, on se voit quand ?' },
+      sentAt: D('2026-12-11T16:30'),
+      seenAt: D('2026-12-11T17:00'),
+    },
+    {
+      id: 'MSG-JU-02',
+      from: 'aga',
+      kind: 'text',
+      payload: { text: 'Je vous propose jeudi en fin de journée. Vous me direz ce qui vous paraît utile de regarder en premier.' },
+      sentAt: D('2026-12-11T17:20'),
+      seenAt: D('2026-12-12T08:15'),
+    },
+    {
+      id: 'MSG-JU-03',
+      from: 'aga',
+      kind: 'audio',
+      payload: { duration: 47, wave: agaWave(37, 38), label: 'Avant notre premier échange' },
+      sentAt: D('2026-12-13T09:05'),
+      seenAt: null,
+    },
+  ],
+};
+
+export const AGA_DOCUMENTS_SEED = [
+  {
+    id: 'DOC-TH-01',
+    template: 'synthese',
+    coachId: 'thomas',
+    blocks: ['profil', 'forces', 'pistes', 'objectif', 'ressources'],
+    note: 'Thomas, voici ce que nous avons posé ensemble. Garde-le près de ton carnet de séance.',
+    createdAt: D('2026-12-10T08:00'),
+    sentAt: D('2026-12-10T10:05'),
+    openedAt: D('2026-12-11T09:00'),
+  },
+  {
+    id: 'DOC-CL-01',
+    template: 'synthese',
+    coachId: 'claire',
+    blocks: ['profil', 'forces', 'pistes'],
+    note: 'Claire, vous trouverez ici ce que nous avons posé ensemble en novembre.',
+    createdAt: D('2026-11-26T08:00'),
+    sentAt: D('2026-11-26T10:00'),
+    openedAt: null,
+  },
+];
+
+export const AGA_PROFILE_SEED = {
+  name: 'Agnieszka Orchowska',
+  role: 'Préparatrice mentale, fondatrice d’Optima Mind, Wavre',
+  quote:
+    'Je ne fixe jamais l’objectif à la place de quelqu’un. On le cherche ensemble, pour que vous vous l’appropriiez et que vos actions viennent de vous.',
+  bio: 'Depuis dix ans, j’accompagne des coachs et leurs équipes. Mon travail commence par écouter ce qui se joue déjà, puis construire des pistes concrètes que chacun choisit d’essayer.',
+  tags: ['Performance durable', 'Exigence et humanité', 'Confiance', 'Résilience'],
+  disciplines: ['Football', 'Hockey', 'Basket', 'Athlétisme', 'Entreprises'],
+  certifications: [],
+  contact: {
+    cabinet: 'Cabinet à Wavre, ou en visio',
+    site: 'optima-mind.com',
+    message: 'Par message dans O’MIND',
+  },
+  nextExchange: {
+    coachId: 'claire',
+    date: D('2026-12-16T18:30'),
+    mode: 'visio',
+  },
+  availability: [
+    { day: 'Lundi', slots: ['09:00', '14:00', '17:00'] },
+    { day: 'Mardi', slots: ['09:00', '11:00'] },
+    { day: 'Mercredi', slots: ['18:30'] },
+    { day: 'Jeudi', slots: ['09:00', '14:00'] },
+    { day: 'Vendredi', slots: ['09:00'] },
+  ],
+  videoSrc: 'assets/img/video-session.webp',
+  videoCaption: 'Comment je travaille avec un coach, 2 min',
+  photoSrc: 'assets/img/aga-officielle.jpg',
+  steps: [
+    { title: 'Le bilan', text: 'Le coach répond au bilan O’MIND Coach. Il reçoit tout de suite ses forces et ses axes.' },
+    { title: 'L’échange', text: 'On lit le bilan ensemble. Je propose des pistes, il choisit son point de travail.' },
+    { title: 'L’expérimentation', text: 'Il teste ses actions à l’entraînement et note ce qu’il observe.' },
+    { title: 'Le point', text: 'Trois mois plus tard, on mesure ce qui a bougé et on décide de la suite.' },
+  ],
+};
